@@ -1156,6 +1156,7 @@ class BrunoCollectionOut(BaseModel):
     requests_count: int
     folders_count: int
     environments: List[str]
+    cli_command: str = "bru run --env local"
     files_count: int
     files: Dict[str, str]
     requests: List[BrunoRequestItem]

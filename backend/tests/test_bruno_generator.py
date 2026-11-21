@@ -87,9 +87,11 @@ class TestBrunoGeneratorIntegration:
         assert data["requests_count"] >= 3
         assert "local" in data["environments"]
         assert "production" in data["environments"]
+        assert data["cli_command"] == "bru run --env local"
 
         files = data["files"]
         assert "bruno-gateway-demo-app-bruno/bruno.json" in files
+        assert "bruno-gateway-demo-app-bruno/README.md" in files
         assert "bruno-gateway-demo-app-bruno/environments/local.bru" in files
         assert "bruno-gateway-demo-app-bruno/environments/production.bru" in files
 
@@ -103,6 +105,7 @@ class TestBrunoGeneratorIntegration:
         with zipfile.ZipFile(io.BytesIO(res_zip.content), "r") as zf:
             namelist = zf.namelist()
             assert "bruno-gateway-demo-app-bruno/bruno.json" in namelist
+            assert "bruno-gateway-demo-app-bruno/README.md" in namelist
             assert "bruno-gateway-demo-app-bruno/collection.bru" in namelist
 
     def test_bruno_collection_404_for_missing_project(self):

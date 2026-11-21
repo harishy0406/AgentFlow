@@ -187,9 +187,30 @@ def generate_bruno_collection(project_id: Union[UUID, str], db: Session) -> Dict
 }}
 """
 
+    readme_md = f"""# {coll_name} — Bruno API Collection
+
+Generated automatically by **AgentFlow** for deterministic API testing and local developer workflows.
+
+## Quick Start (Bruno Desktop App)
+1. Download and open [Bruno](https://usebruno.com).
+2. Select **Open Collection** and choose this directory.
+3. Choose an active environment in the top right:
+   - `local`: http://localhost:8000
+   - `production`: https://{slug}.agentflow.internal
+
+## Command-Line Automation (Bruno CLI)
+Install the Bruno CLI to run automated regression tests in CI/CD:
+
+```bash
+npm install -g @usebruno/cli
+bru run --env local
+```
+"""
+
     files: Dict[str, str] = {
         f"{slug}-bruno/bruno.json": json.dumps(bruno_manifest, indent=2) + "\n",
         f"{slug}-bruno/collection.bru": coll_bru,
+        f"{slug}-bruno/README.md": readme_md,
         f"{slug}-bruno/environments/local.bru": env_local,
         f"{slug}-bruno/environments/production.bru": env_prod,
     }
@@ -245,6 +266,7 @@ def generate_bruno_collection(project_id: Union[UUID, str], db: Session) -> Dict
         "requests_count": len(requests_list),
         "folders_count": len(folders_set),
         "environments": ["local", "production"],
+        "cli_command": "bru run --env local",
         "files_count": len(files),
         "files": files,
         "requests": requests_list,
