@@ -4,6 +4,7 @@ import { useState, useCallback, useEffect, useRef, useMemo } from "react";
 import DependencyGraph from "./components/DependencyGraph";
 import DiffViewer from "./components/DiffViewer";
 import { BentoGrid, BentoCard, BentoHeader, FeatureCard, PricingCard, addBentoHoverEffects } from "./components/BentoGrid";
+import { LoadingPage, SkeletonGrid } from "./components/LoadingPage";
 import {
   createProject,
   clarifyProject,
@@ -341,6 +342,11 @@ export default function Home() {
   const [selectedArtifact, setSelectedArtifact] = useState(null);
   const [toast, setToast] = useState(null);
   const [projects, setProjects] = useState([]);
+
+  // Show loading skeleton while initial data loads
+  if (loading) {
+    return <LoadingPage title="AgentFlow" subtitle="Initializing dashboard..." />;
+  }
 
   // Live Pipeline Generation State for Studio & Navbar
   const [pipelineGenerating, setPipelineGenerating] = useState(false);
