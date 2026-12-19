@@ -3808,3 +3808,124 @@ html, body {
   color: #38bdf8;
   border: 1px solid rgba(56, 189, 248, 0.35);
 }
+
+/* Skeleton Loading States */
+.skeleton {
+  background: var(--bg-card);
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+.skeleton-text {
+  background: var(--bg-card);
+  height: 14px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.skeleton-text:first-child {
+  margin-top: 4px;
+}
+
+.skeleton-text.large {
+  height: 20px;
+  width: 70%;
+}
+
+.skeleton-text.medium {
+  height: 16px;
+  width: 50%;
+}
+
+.skeleton-text.small {
+  height: 12px;
+  width: 30%;
+}
+
+.skeleton-image {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: var(--bg-card);
+  border-radius: 8px;
+}
+
+.skeleton-card {
+  background: var(--bg-card);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.skeleton-header {
+  height: 20px;
+  width: 70%;
+  margin: 12px auto;
+  border-radius: 4px;
+}
+
+.skeleton-body {
+  height: 12px;
+  width: 70%;
+  margin: 8px auto;
+  border-radius: 4px;
+}
+
+.skeleton-footer {
+  height: 8px;
+  width: 50%;
+  margin: 4px auto;
+  border-radius: 4px;
+}
+
+/* Animated shimmer keyframes */
+@keyframes shimmer {
+  0% {
+    background-position: -468px center;
+  }
+  100% {
+    background-position: 468px center;
+  }
+}
+
+/* Light mode adjustments */
+[data-theme="light"] .skeleton {
+  background: var(--bg-card);
+}
+
+/* Skeleton grid for bento grid loading */
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.skeleton-grid .skeleton-card {
+  height: 120px;
+}
+
+/* Loading page skeleton */
+.loading-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-primary);
+  padding: 2rem;
+}
+
+.loading-page .skeleton-image {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 24px;
+}
+
+.loading-page .skeleton-text {
+  margin-bottom: 4px;
+}
+
+/* Reduce motion support */
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+    background: var(--bg-card);
+  }
+}
